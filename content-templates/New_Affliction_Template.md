@@ -1,22 +1,24 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: affliction
+subType: disease # disease | poisontoxin | maladiction
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/sick.svg"
-shortcode: ""
-type: affliction
+data:
+  kind: disease # disease | poisontoxin | maladiction
+  # icon: "" # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
+  contagionIndex: 0
+  transmission: none # none | airborne | contact | bodyfluid | injested | proximity | vector | perception | arcane | divine | spirit
 sohl:
-  subType: "" # disease | injury | poison | curse | parasite | mental
-  diagnosisBonus: 0
+  category: "" # the grouping within its subtype
   levelBase: 1
   healingRateBase: 0
-  contagionIndex: 0
-  transmission: "" # contact | airborne | vector | ingestion | none
-packFolder: ""
 ---
 
 <!-- Opening paragraph: what the affliction is, how it presents, and why it matters in this setting. -->

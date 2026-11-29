@@ -1,21 +1,23 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: containergear
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/sack.svg"
-shortcode: ""
-type: containergear
-sohl:
+data:
+  kind: container
+  # icon: "" # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
+  weight: 0 # pounds
+  value: 0 # pence
   quality: 0
   durability: 0
+sohl:
   maxCapacity: 0 # pounds the container can hold
-  value: 0 # in pence
-  weight: 0 # pounds (empty)
-packFolder: ""
 ---
 
 <!-- Opening paragraph: a sensory description of the container — materials, closures, and how it's carried. -->

@@ -1,25 +1,25 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: concoctiongear
+subType: mundane # mundane | exotic | elixir
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/flask.svg"
-shortcode: ""
-type: concoctiongear
-hmk:
-  name: ""
-sohl:
-  subType: "" # potion | tincture | poison | unguent | exotic
-  potency: "" # weak | moderate | strong
+data:
+  kind: concoction
+  icon: flask # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
+  weight: 0 # pounds
+  value: 0 # pence
   quality: 0
   durability: 0
+sohl:
+  potency: na # na | mild | strong | great
   strength: 0
-  value: 0 # in pence
-  weight: 0 # pounds
-packFolder: ""
 ---
 
 <!-- Opening paragraph: a sensory description of the concoction — color, viscosity, smell, and what it feels like on the tongue or skin. -->

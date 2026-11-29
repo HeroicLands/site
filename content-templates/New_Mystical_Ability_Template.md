@@ -1,27 +1,25 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: mysticalability
+subType: arcanetalent # spiritrite | spiritaction | spiritpower | ritualaction | divineincantation | arcaneincantation | arcanetalent | spirittalent | alchemy | divination
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/hand-sparkles.svg"
-shortcode: ""
-type: mysticalability
+data:
+  kind: arcaneability # arcaneability | spell | psychicgift | incantation | divination
+  # icon: "" # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
+  charges: { value: null, max: null } # value null = unlimited; max null = no charges, 0 = no maximum
 sohl:
-  subType: "" # arcanetalent | divinerite | runeritual | etc.
-  assocSkillCode: ""
-  assocMysteryCode: ""
+  assocSkillCode: "" # the associated skill's shortcode
+  assocAffiliationCode: null # the associated affiliation's shortcode
   levelBase: 0
   masteryLevelBase: 0
-  charges:
-    usesCharges: false
-    value: 0
-    max: 0
-hmk:
-  name: ""
-packFolder: ""
+  improveFlag: false
 ---
 
 <!-- Opening paragraph: a sensory description of the ability in use — what an observer would see, hear, and feel. -->

@@ -1,16 +1,15 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: lore
+subType: "" # cosmology | deity | theology | arcana | spirit | economy | law | calendar | history | material | folk | culture | custom | bestiary | gathering | literature
+description: ""
 tags:
   - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: ""
-img: ""
-type: doc
-category: lore
+data:
+  seeAlso: [] # entries of address and optional gloss
 ---
 
 <!-- Introductory paragraph: what this topic is, why it matters, and where it fits in the world of Thalorna. -->

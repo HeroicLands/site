@@ -1,26 +1,23 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: mystery
+subType: other # boon | boost | fate | grace | birthsign | other | piety
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/sparkles.svg"
-shortcode: ""
-type: mystery
+data:
+  # icon: "" # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
+  skillAptitudes: {} # skill shortcode or subType:<value> to a whole number, e.g. "subType:craft": 10
+  charges: { value: null, max: null } # value null = unlimited; max null = no charges, 0 = no maximum
 sohl:
-  subType: "" # totem | birthsign | astrokyklos | other
-  domain: ""
-  level: 0
+  assocSkillCode: null # the associated skill's shortcode
+  assocAffiliationCode: null # the associated affiliation's shortcode
   levelBase: 0
-  charges:
-    usesCharges: false
-    value: 0
-    max: 0
-  trait: ""
-  disorder: ""
-packFolder: ""
 ---
 
 <!-- Opening paragraph: a sensory glimpse of the mystery — what it feels like to be touched by it. -->

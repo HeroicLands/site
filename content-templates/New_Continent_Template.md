@@ -1,18 +1,18 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: place
+subType: region
+description: ""
 tags:
   - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: ""
-img: ""
-type: doc
-category: continent
-terran_analog: ""
-world: worldthlrn # shortcode of the world this continent belongs to
+  - continent
+data:
+  parents: [] # address of the world this continent belongs to
+  lore: [] # addresses of the lore notes about it
+  # terran_analog: "" # optional real-world cultural or geographic analog
 ---
 
 ## Overview

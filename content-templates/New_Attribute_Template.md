@@ -1,25 +1,26 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: attribute
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/charm.svg"
-shortcode: ""
-type: attribute
+data:
+  # icon: "" # an icon address
+  templatePriority: null # null = not a template
+  packFolder: attributes # the compendium folder
 sohl:
   scoreBase: 0
-  valueDesc:
+  valueDesc: # Label:maximum, ascending
     - LowestBand:4
     - LowBand:8
     - AverageBand:12
     - HighBand:16
     - HighestBand:999
   initDiceFormula: 3d6
-sort: 0
-packFolder: attributes
+  impairedByRoles: []
 ---
 
 <!-- Opening paragraph: what this attribute measures and how it manifests in a character's life. -->

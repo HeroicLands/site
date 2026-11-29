@@ -1,60 +1,29 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: affiliation
+subType: polity
+description: ""
 tags:
   - draft
-description: ""
-type: doc
-category: polity
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: ""
-img: ""
-# ── Polity identity ─────────────────────────────────────────────
-subType:
-  "" # required — canonical values:
-  #   empire          — polity of sub-polities (kingdoms,
-  #                     provinces, etc.)
-  #   kingdom         — any monarchy, regardless of the
-  #                     ruler's title (king, sultan,
-  #                     matriarch, high jarl…) or whether
-  #                     clergy formally advise the crown
-  #   province        — subordinate region of an empire
-  #   republic        — rule by elected/appointed senate,
-  #                     council, or assembly
-  #   oligarchy       — rule by a narrow class (mages,
-  #                     merchant-princes, etc.)
-  #   city-state      — self-governing single-city polity
-  #   confederation   — league of roughly-peer polities
-  #                     (tribes, jarldoms, merchant
-  #                     cities, city-states…)
-  #   cultural-region — loose shared-culture zone, not a
-  #                     formal polity (use sparingly)
-demonym: "" # e.g., Vylarian, Nordmal, Tarvénan
-capital: "" # shortcode of the capital settlement (optional)
-ruler:
-  title: "" # e.g., King, Emperor, Sultan, Matriarch, High Jarl
-  name: "" # optional: the sitting ruler's name
-government:
-  type:
-    "" # structural form — mirrors subType in most cases
-    # (empire, monarchy, republic, oligarchy, city-state,
-    # confederation, province). Use government.summary to
-    # capture flavor (divine ruler, clerical advisors,
-    # matriarchal succession, mage synod, etc.).
-  summary: "" # one-line description of how governance actually works
-# ── Identity — people, tongues, faiths ─────────────────────────
-languages: [] # shortcode(s) of the primary language(s)
-pantheons: [] # shortcode(s) of the primary pantheon(s)
-peoples: [] # slug(s) of the dominant people(s); default: [human]
-# ── Hierarchy ──────────────────────────────────────────────────
-parent:
-  polity: "" # shortcode of parent polity, if this polity is subordinate
-regions: [] # shortcode(s) of the region(s) this polity occupies
-continents: [] # fallback when the polity sits directly under a
-  # continent with no intermediate region note
-# ── Miscellany ─────────────────────────────────────────────────
-terran_analog: "" # optional real-world cultural/geographic analog
+data:
+  templatePriority: null # null = not a template
+  demonym: "" # e.g., Vylarian, Nordmal, Tarvénan
+  seat: "" # address of the capital settlement
+  governance:
+    model: "" # monarchy | empire | republic | oligarchy | city-state | confederation | province
+    summary: "" # one-line description of how governance actually works
+    ranks:
+      - { level: 0, title: "", description: "" } # those the polity excludes
+      - { level: 1, title: "", description: "" } # its ordinary members
+    offices:
+      Ruler: "" # what the ruler does, e.g., King, Emperor, Sultan, Matriarch, High Jarl
+  parents: [] # addresses of the polities this one is subordinate to
+  territorial_population: { actual: null } # residents of the territory; a positive number once known
+  lore: [] # addresses of the peoples, faiths and languages of this polity
+  # terran_analog: "" # optional real-world cultural or geographic analog
 ---
 
 ## Overview

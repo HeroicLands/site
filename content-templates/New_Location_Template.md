@@ -1,20 +1,19 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: place
+subType: site
+description: ""
 tags:
   - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: ""
-img: ""
-type: doc
-category: location
-realm: ""
+data:
+  parents: [] # addresses of the places this site sits within
+  lore: [] # addresses of the lore notes about it
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 - **Type:** <!-- e.g., Ruins, Temple, Forest, etc. -->
 - **Region:** <!-- _(parent realm)_ -->

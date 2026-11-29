@@ -1,51 +1,48 @@
 ---
-tags:
-  - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: "<% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>"
 shortcode: ""
-img: ""
+name:
+  full: ""
+  en: []
 type: being
 subType: creature
+description: ""
+tags:
+  - draft
 data:
+  # icon: "" # an icon address
   templatePriority: null # null = not a template
   archetypes: [] # always an array; [] where none apply
-  species: # a lore address
-  frame: "" # scant | light | medium | large | massive
+  species: "" # a lore address
+  # frame: medium # scant | light | medium | heavy | massive
 sohl:
-  attributes:
-    str: 0
-    end: 0
-    dex: 0
-    agl: 0
-    per: 0
-    cml: 0
-    aur: 0
-    wil: 0
-    rea: 0
-    cre: 0
-    emp: 0
-    elo: 0
-    mor: 0
-    voi: 0
-  body:
-    structure:
-      parts: []
-      adjacent: []
-    weight:
-      base: null
-      calc: null
-    reachBase: 0
-    bodyScaleBase: 1.0
-    personalFatigue: enc + 5
-  currentMoveMedium: ""
-  movementProfiles: []
-  defaultCombatGroup: null
-  items: []
+  items:
+    - { model: attribute-str, system: { scoreBase: 10 } }
+    - { model: attribute-end, system: { scoreBase: 10 } }
+    - { model: attribute-dex, system: { scoreBase: 10 } }
+    - { model: attribute-agl, system: { scoreBase: 10 } }
+    - { model: attribute-per, system: { scoreBase: 10 } }
+    - { model: attribute-cml, system: { scoreBase: 10 } }
+    - { model: attribute-aur, system: { scoreBase: 10 } }
+    - { model: attribute-wil, system: { scoreBase: 10 } }
+    - { model: attribute-rea, system: { scoreBase: 10 } }
+    - { model: attribute-cre, system: { scoreBase: 10 } }
+    - { model: attribute-emp, system: { scoreBase: 10 } }
+    - { model: attribute-elo, system: { scoreBase: 10 } }
+    - { model: attribute-mor, system: { scoreBase: 10 } }
+    - { model: attribute-voi, system: { scoreBase: 10 } }
+    # - { model: skill-melee, system: { masteryLevelBase: 40 } }
+  system:
+    body:
+      structure:
+        zones: []
+        parts: []
+        locations: []
+      weight: { base: 0 }
+      reachBase: 0
+      bodyScaleBase: 1
+      personalFatigue: enc + 5
+    currentMoveMedium: terrestrial
+    movementProfiles: []
 ---
 
 # Appearance {#appearance}

@@ -1,19 +1,19 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: place
+subType: world
+description: ""
 tags:
   - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: ""
-img: ""
-type: doc
-category: world
+data:
+  parents: [] # addresses of the places that enclose this world
+  lore: [] # addresses of the lore notes about it
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 ## Overview
 

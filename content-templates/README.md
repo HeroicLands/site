@@ -30,6 +30,24 @@ or `subType: creature` identifying its kind; and the facts describing a
 subject live under `data:`, the closed container each note type declares its
 keys in.
 
+A template writes only the keys the note format declares at the top level
+(`shortcode`, `name`, `type`, `subType`, `description`, `tags`, `data` and the
+system blocks). A value an author must supply is a quoted empty string, `[]` for
+a list, or `null` where the format gives `null` its own meaning; no key is left
+bare. The template for each geography note starts a `place`, a people starts a
+`lore` culture, and a polity starts an `affiliation` of `subType: polity`; a
+continent is a `region` carrying the `continent` tag. An item or being template writes the game system's values the way the system
+reads them. Gear weight, value, quality and durability, an affliction's contagion
+index and transmission, and a mystery's skill aptitudes and charges sit under
+`data`. The rest of an item's fields sit directly in `sohl:`, and a being's
+attributes, skills and gear are `sohl.items` entries that name the item each
+copies, beside the body and movement under `sohl.system`. A being's
+`data.affiliations` is a map from an affiliation address to a standing such as
+`{ rank: 1 }`, and an affiliation declares `data.governance.ranks` with at
+least level 0 (those it excludes) and level 1 (its ordinary members), each with
+a title and a description. The documents a template starts are valid once its
+placeholders are filled in.
+
 Moving each template to the repository whose content it templates is the
 obvious next step, and needs the frontmatter checked against that repository's
 schema first.

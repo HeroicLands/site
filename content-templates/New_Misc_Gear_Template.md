@@ -1,20 +1,22 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: miscgear
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/question-mark.svg"
-shortcode: ""
-type: miscgear
-sohl:
+data:
+  kind: miscgear
+  # icon: "" # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
+  weight: 0 # pounds
+  value: 0 # pence
   quality: 0
   durability: 0
-  value: 0 # in pence
-  weight: 0 # pounds
-packFolder: ""
+sohl: {}
 ---
 
 <!-- Opening paragraph: a sensory description of the item — what it looks, feels, and smells like. -->

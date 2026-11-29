@@ -1,20 +1,22 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: place
+subType: settlement
+description: ""
 tags:
   - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: ""
-img: ""
-type: doc
-category: settlement
-realm: ""
+data:
+  parents: [] # addresses of the places this settlement sits within
+  lore: [] # addresses of the lore notes about it
+  population: { actual: null } # null where unknown
+  notes: "" # what distinguishes this settlement
+  type: village # encampment | homestead | hamlet | village | town | city | metropolis
 ---
 
-# {{title}}
+# <% tp.file.title %>
 
 - **Type:** <!-- e.g., City, Town, Village, Fortified Harbor Town, Oasis Settlement, Remote Fjord Village -->
 - **Region:** <!-- _(parent realm)_ -->

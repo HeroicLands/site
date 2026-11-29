@@ -1,24 +1,19 @@
 ---
-tags:
-  - region
-  - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
 shortcode: ""
-img: ""
-type: doc
-category: region
-continents: [] # shortcode(s) of the continent(s) this region belongs to (usually one; multi for cross-continental regions like Mídhalión)
-terran_analog: ""
-# Optional extras — include only when you have data; omit the key entirely otherwise.
-# demonym: ""        # e.g. "Aurèldían", "Nordman"
-# pantheons: []      # shortcodes of pantheons dominant in this region
-# peoples: []        # slugs of peoples/lineages native to or dominant in this region
-# languages: []      # shortcodes of languages spoken here
+name:
+  full: ""
+  en: []
+type: place
+subType: region
+description: ""
+tags:
+  - draft
+  - region
+data:
+  parents: [] # addresses of the continent(s) or regions this region sits within
+  lore: [] # addresses of the peoples, faiths and languages of this region
+  # demonym: "" # what a person from this region is called
+  # terran_analog: "" # optional real-world cultural or geographic analog
 ---
 
 ## Overview

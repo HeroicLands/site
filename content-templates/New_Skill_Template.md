@@ -1,23 +1,25 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: skill
+subType: physical # social | nature | craft | lore | language | script | mystical | physical | combat | combattechnique
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/head-gear.svg"
-shortcode: ""
-type: skill
+data:
+  # icon: "" # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
 sohl:
-  subType: "" # physical | combat | social | nature | lore | craft | esoteric | ritual | language | script
-  skillBaseFormula: "" # e.g. "@per, @rea"
-  combatCategory: none # none | melee | missile | unarmed
+  skillBaseFormula: "" # e.g. sb(attr.per, attr.rea)
+  combatCategory: none # none | all | melee | missile | meleemissile | maneuver | meleemaneuver
   parentSkillCode: ""
   initSkillMult: 0
   masteryLevelBase: 0
   improveFlag: false
-packFolder: ""
+  impairedByRoles: [] # e.g. core, vital, manipulator, locomotor
 ---
 
 <!-- Opening paragraph: what the skill covers, who tends to learn it, and where it shows up in play. -->

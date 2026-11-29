@@ -1,30 +1,34 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: affiliation
+subType: guild # guild | order | polity | faithtradition | arcanetradition | spirittradition | lineage | venture | criminal | governmental | fellowship
+description: ""
 tags:
   - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: "" # alphanumeric, <16 chars, unique in the vault
-img: ""
-type: affiliation
+data:
+  templatePriority: null # null = not a template
+  # icon: "" # an icon address
+  packFolder: "" # the compendium folder
+  governance:
+    model: "" # how the body is governed, e.g. council | monarchy | hierarchy
+    summary: "" # a sentence on how governance actually works
+    ranks: # standings a member holds; level 0 and level 1 are required
+      - { level: 0, title: "", description: "" } # those the body excludes
+      - { level: 1, title: "", description: "" } # its ordinary members
+      # - { level: 2, title: "", description: "" } # add rungs above level 1 only where the body has them
+    offices: {} # post name to description, e.g. Master: Keeps the curriculum.
+  seat: "" # address of where its authority sits; omit when it has none
+  # range: [] # addresses of the places it is active in; permitted only without a seat
+  relations: {} # affiliation address to standing: aligned | unaligned | rival | nemesis
+  parents: [] # addresses of the affiliations it is subordinate to
+  lore: [] # addresses of the lore notes about it: its peoples, its deity, its law
+  # epithet: "" # the by-name it is known by, e.g. The All-Father
+  # symbol: "" # its emblem in words
 sohl:
-  subType: "" # divine (a religion or church) | arcane (a school of magic)
-  #          | spirit (a shamanic, totemic, or ancestor tradition)
-  #          | social (a guild, bank, syndicate, house, or military unit)
-  society: null
-  office: null
-  title: null
-  level: null
-  relation: {} # shortcode -> aligned | unaligned | rival | nemesis
-# ── Deity-facing bodies only — omit these keys entirely otherwise ──
-# pantheon: ""       # shortcode of the pantheon this body belongs to
-# deity: ""          # the deity's name
-# epithet: ""        # e.g. "The All-Father"
-# domain: ""         # e.g. "Knowledge and Wisdom"
-# symbol: ""         # prose description of the iconographic symbol
+  commonSkills: [] # skill addresses its members share
 ---
 
 <!-- What this body is, who belongs to it, and what belonging to it means. -->
@@ -44,7 +48,7 @@ sohl:
 
 ## Relations
 
-<!-- Standing toward other affiliations — mirror each one in `sohl.relation`. -->
+<!-- Standing toward other affiliations — state each one in `data.relations`. -->
 
 ## See Also
 

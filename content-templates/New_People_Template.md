@@ -1,19 +1,16 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: lore
+subType: culture
+description: ""
 tags:
   - draft
-title: ""
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-shortcode: ""
-img: ""
-type: doc
-category: people
-realms: []
-population: 0
-enclaves: []
+data:
+  parents: [] # addresses of the parent cultures
+  # lang: "" # the language code the people speak
 ---
 
 - **Common Names:** <!-- Names used by outsiders -->

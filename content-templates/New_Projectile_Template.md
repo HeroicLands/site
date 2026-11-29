@@ -1,29 +1,27 @@
 ---
+shortcode: ""
+name:
+  full: ""
+  en: []
+type: projectilegear
+subType: arrow # none | arrow | bolt | bullet | dart | other
+description: ""
 tags:
   - draft
-description: ""
-name:
-  full:
-  aliases: []
-id: <% [...Array(16)].map(() => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('') %>
-img: "icons/arrow.svg"
-shortcode: ""
-easyname: ""
-type: projectilegear
-sohl:
-  subType: "" # arrow | bolt | bullet | dart
+data:
+  kind: projectile
+  icon: arrow # an icon address
+  templatePriority: null # null = not a template
+  packFolder: "" # the compendium folder
+  weight: 0 # pounds
+  value: 0 # pence
   quality: 0
   durability: 0
-  value: 0 # in pence
-  weight: 0 # pounds
+sohl:
   impact:
     die: 6
     modifier: 0
-    aspect: piercing # blunt | edged | piercing
-  traits:
-    ARvalue: 0
-    bleed: false
-packFolder: ""
+    aspect: piercing # blunt | edged | piercing | fire
 ---
 
 <!-- Opening paragraph: a sensory description of the projectile — its silhouette in flight, the sound it makes on impact. -->
