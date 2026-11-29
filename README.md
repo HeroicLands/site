@@ -16,10 +16,10 @@ site's content is authored in this repository and built by `package-build`,
 which `npm ci` installs; nothing else is needed. The routing Worker's tests run
 with Node alone (`cd worker && npm test`).
 
-`npm ci` activates the tracked `.githooks` hooks. The commit-message check also
-uses Node 24 or newer and rejects supported assistant credits while allowing
-human coauthors and explanatory prose. The shared No Attribution workflow checks
-PR titles, bodies and commit messages.
+`npm ci` runs `prepare`, which sets `core.hooksPath` to the tracked `.githooks`
+so every worktree runs the shell hooks that refuse assistant credits in commit
+messages. Without `npm ci`, run `git config core.hooksPath .githooks`. The shared
+No Attribution workflow checks PR titles, bodies and commit messages.
 
 ## Local Development
 

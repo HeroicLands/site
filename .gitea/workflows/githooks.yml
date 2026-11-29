@@ -1,0 +1,24 @@
+name: Git hooks
+
+# `.githooks/` is the canonical hook set from HeroicLands/.github, byte for
+# byte; a copy that differs fails here.
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        paths:
+            - ".githooks/**"
+            - ".gitea/workflows/githooks.yml"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    githooks:
+        name: Canonical git hooks
+        runs-on: ubuntu-vm
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+            - uses: HeroicLands/.github/actions/githooks@028cfaa520b588cae334f046d3530947a499fae3
