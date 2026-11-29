@@ -60,6 +60,19 @@ the same origin, so the merged search works at `www.heroiclands.org`, where the
 routing Worker serves every site on one hostname; `npm run serve` serves this
 site alone, and its search finds this site's pages.
 
+## Formatting and markdown checks
+
+CI runs both checks, and the same commands run locally:
+
+```bash
+npm run format:check        # report files whose formatting differs; writes nothing
+npm run format              # rewrite them in place
+npm run lint:markdown       # markdownlint: document structure, and links that do not link
+npm run lint:markdown:fix   # apply the fixes markdownlint can make
+```
+
+Each command covers the whole repository. Name files or directories after `--` to limit it, as in `npm run format -- content/blog`. The formatting is the shared Prettier configuration from `package-build`, and the markdown rules are its shared markdownlint rule set. `lint:markdown:fix` repairs only what markdownlint can fix mechanically and reports the rest.
+
 ## Checking the assets a build asks for
 
 The site build emits image addresses; it never fetches them. A page can name an
