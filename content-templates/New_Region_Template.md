@@ -12,7 +12,6 @@ tags:
 data:
   parents: [] # addresses of the continent(s) or regions this region sits within
   lore: [] # addresses of the peoples, faiths and languages of this region
-  # demonym: "" # what a person from this region is called
   # terran_analog: "" # optional real-world cultural or geographic analog
 ---
 

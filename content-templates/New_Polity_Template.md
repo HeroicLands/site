@@ -10,7 +10,12 @@ tags:
   - draft
 data:
   templatePriority: null # null = not a template
-  demonym: "" # e.g., Vylarian, Nordmal, Tarvénan
+  english:
+    demonym: "" # English word for one of the people, A to Z, no diacritic, e.g., Vylarian
+    reading: "" # how English says it, e.g., vy-LAIR-ee-un
+    # adjective: "" # optional; only where it differs from the demonym
+    # plural: "" # optional; only where it is not the demonym plus s
+    # land: "" # optional; e.g., Vylaria
   seat: "" # address of the capital settlement
   governance:
     model: "" # monarchy | empire | republic | oligarchy | city-state | confederation | province
