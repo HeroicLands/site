@@ -14,7 +14,7 @@
  * The subdomain every package's hosting project answers on.
  *
  * A package's origin is derived from its prefix and nothing else:
- * `/kethira/` → `https://kethira.pkg.heroiclands.org`. There is no table of
+ * `/harn/` → `https://harn.pkg.heroiclands.org`. There is no table of
  * packages here, and adding one is no longer a change to this repository — the
  * package's own deploy gives its hosting project this custom domain, from its
  * own workflow, alongside the project creation it already does.
@@ -177,6 +177,53 @@ export function packageFor(pathname, siteSegments = SITE_SEGMENTS) {
     if (!PACKAGE_SEGMENT.test(segment)) return undefined;
     if (siteSegments.has(segment)) return undefined;
     return segment;
+}
+
+/**
+ * Retired package prefixes, each mapped to the package that now publishes its
+ * material.
+ *
+ * A package that is merged into another stops deploying, but links to its old
+ * prefix stay in the wild. Each old prefix answers with a permanent redirect to
+ * the new one, so those links keep working. The map holds retired prefixes
+ * only. A live package never appears here, and adding one is still no change to
+ * this repository.
+ *
+ * `kethira`, `harnensemble` and `harnadventures` were three separate modules.
+ * All three are now part of `hl-harn`, published at `/harn/`.
+ */
+export const MOVED_PACKAGES = new Map([
+    ["kethira", "harn"],
+    ["harnensemble", "harn"],
+    ["harnadventures", "harn"],
+]);
+
+/**
+ * The status a retired prefix answers with: a permanent redirect, so search
+ * engines and bookmarks move to the new address.
+ */
+export const MOVED_STATUS = 301;
+
+/**
+ * The address a request to a retired prefix moves to, or `undefined` when its
+ * first segment is not a retired prefix.
+ *
+ * The rest of the path and the query string are kept, so
+ * `/kethira/x/?q=1` moves to `/harn/x/?q=1`. The bare prefix, with or without
+ * its trailing slash, moves to the new package's root. The new address stays on
+ * the request's own origin.
+ *
+ * @param {string} requestUrl - The incoming request URL.
+ * @param {Map<string, string>} [moved] - Retired prefixes and their packages.
+ * @returns {string | undefined} The absolute address to redirect to.
+ */
+export function movedLocation(requestUrl, moved = MOVED_PACKAGES) {
+    const url = new URL(requestUrl);
+    const segment = url.pathname.split("/")[1] ?? "";
+    const target = moved.get(segment);
+    if (!target) return undefined;
+    const rest = url.pathname.slice(segment.length + 2);
+    return new URL(`/${target}/${rest}${url.search}`, url.origin).toString();
 }
 
 /**

@@ -36,7 +36,13 @@ import {
     renderDataFile,
     renderNavFile,
 } from "../../roster.mjs";
-import { PACKAGE_ORIGIN_SUFFIX, PACKAGE_SEGMENT, SITE_SEGMENTS, routeFor } from "../src/router.js";
+import {
+    MOVED_PACKAGES,
+    PACKAGE_ORIGIN_SUFFIX,
+    PACKAGE_SEGMENT,
+    SITE_SEGMENTS,
+    routeFor,
+} from "../src/router.js";
 import { SITE, publishedSections } from "./site-config.mjs";
 
 const repo = new URL("../../", import.meta.url);
@@ -45,12 +51,12 @@ const repo = new URL("../../", import.meta.url);
 // The roster itself
 // ---------------------------------------------------------------------------
 
-test("names the seven packages HeroicLands publishes", () => {
+test("names the four packages HeroicLands publishes", () => {
     // Verified against each repository's `package-build.config.yaml`
     // (`contentPackage`) rather than against any list written down elsewhere.
     assert.deepEqual(
         PACKAGES.map((pkg) => pkg.id),
-        ["sohl", "hm3", "thalorna", "kethira", "harnensemble", "harnadventures"],
+        ["sohl", "hm3", "thalorna", "harn"],
     );
 });
 
@@ -72,9 +78,9 @@ test("every entry is complete and well-formed", () => {
 });
 
 test("a package's address is its contentPackage, not its repository name", () => {
-    // The obvious wrong move, and it would break four of six. Pinned so that a
-    // later tidy-up "correcting" one to the other fails here rather than
-    // unpublishing four packages.
+    // The obvious wrong move, and it would break every package. Pinned so that
+    // a later tidy-up "correcting" one to the other fails here rather than
+    // unpublishing a package.
     const divergent = PACKAGES.filter((pkg) => pkg.id !== pkg.repository);
     assert.deepEqual(
         divergent.map((pkg) => [pkg.id, pkg.repository]),
@@ -82,9 +88,7 @@ test("a package's address is its contentPackage, not its repository name", () =>
             ["sohl", "Song-of-Heroic-Lands-FoundryVTT"],
             ["hm3", "HarnMaster-3-FoundryVTT"],
             ["thalorna", "sohl-thalorna"],
-            ["kethira", "sohl-kethira-basic"],
-            ["harnensemble", "harn-ensemble"],
-            ["harnadventures", "harn-adventures"],
+            ["harn", "hl-harn"],
         ],
     );
 
@@ -121,11 +125,11 @@ test("the dependents index is the one no package can hold for itself", () => {
     // neither can: a module names the system it is for, never the reverse.
     assert.deepEqual(
         dependentsOf("sohl").map((pkg) => pkg.id),
-        ["thalorna", "kethira", "harnensemble"],
+        ["thalorna", "harn"],
     );
     assert.deepEqual(
         dependentsOf("hm3").map((pkg) => pkg.id),
-        ["harnensemble", "harnadventures"],
+        ["harn"],
     );
     // A module is not a platform; nothing builds on one.
     for (const pkg of PACKAGES.filter((p) => p.kind === "module")) {
@@ -147,6 +151,37 @@ test("the router resolves every package in the roster", () => {
             assert.equal(route.prefix, prefixFor(pkg.id), path);
             assert.equal(route.origin, origin, path);
         }
+    }
+});
+
+test("hl-harn is published at /harn/ for both systems", () => {
+    // Its `contentPackage` is `harn`; its repository and Foundry id are
+    // `hl-harn`. Its deploy publishes the site at `/harn/`.
+    const harn = packageById("harn");
+    assert.ok(harn, "harn is not in the roster");
+    assert.equal(prefixFor("harn"), "/harn/");
+    assert.equal(harn.title, "Hârn");
+    assert.equal(harn.repository, "hl-harn");
+    assert.equal(harn.kind, "module");
+    assert.deepEqual(harn.systems, ["hm3", "sohl"]);
+    assert.equal(harn.nav, "modules");
+    assert.equal(routeFor("/harn/").origin, `https://harn.${PACKAGE_ORIGIN_SUFFIX}`);
+});
+
+test("no retired prefix is in the roster", () => {
+    // A retired prefix redirects before routing, so a roster entry for one
+    // would be a package nobody can reach.
+    for (const pkg of PACKAGES) {
+        assert.ok(!MOVED_PACKAGES.has(pkg.id), `/${pkg.id}/ is retired and in the roster`);
+    }
+});
+
+test("every retired prefix redirects to a package in the roster", () => {
+    for (const [old, target] of MOVED_PACKAGES) {
+        assert.ok(
+            packageById(target),
+            `/${old}/ redirects to /${target}/, which is not in the roster`,
+        );
     }
 });
 
@@ -202,7 +237,7 @@ test("the projection resolves what a template should not have to", () => {
     const data = JSON.parse(readFileSync(new URL("data/roster.json", repo)));
     const sohl = data.packages.find((pkg) => pkg.id === "sohl");
     assert.equal(sohl.prefix, "/sohl/");
-    assert.deepEqual(sohl.dependents, ["thalorna", "kethira", "harnensemble"]);
+    assert.deepEqual(sohl.dependents, ["thalorna", "harn"]);
 });
 
 // ---------------------------------------------------------------------------

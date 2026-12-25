@@ -20,16 +20,8 @@
         "url": "https://www.heroiclands.org/modules/",
         "children": [
             {
-                "name": "HârnMaster Kethira Basic",
-                "url": "https://www.heroiclands.org/kethira/"
-            },
-            {
-                "name": "Ensemble of Hârn NPCs",
-                "url": "https://www.heroiclands.org/harnensemble/"
-            },
-            {
-                "name": "Hârn Adventures",
-                "url": "https://www.heroiclands.org/harnadventures/"
+                "name": "Hârn",
+                "url": "https://www.heroiclands.org/harn/"
             }
         ]
     },

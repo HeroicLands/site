@@ -11,8 +11,7 @@
             "publishes": "content",
             "dependents": [
                 "thalorna",
-                "kethira",
-                "harnensemble"
+                "harn"
             ]
         },
         {
@@ -24,8 +23,7 @@
             "systems": [],
             "publishes": "homepage",
             "dependents": [
-                "harnensemble",
-                "harnadventures"
+                "harn"
             ]
         },
         {
@@ -41,40 +39,16 @@
             "dependents": []
         },
         {
-            "id": "kethira",
-            "prefix": "/kethira/",
-            "title": "HârnMaster Kethira Basic",
-            "repository": "sohl-kethira-basic",
-            "kind": "module",
-            "systems": [
-                "sohl"
-            ],
-            "publishes": "homepage",
-            "dependents": []
-        },
-        {
-            "id": "harnensemble",
-            "prefix": "/harnensemble/",
-            "title": "Ensemble of Hârn NPCs",
-            "repository": "harn-ensemble",
+            "id": "harn",
+            "prefix": "/harn/",
+            "title": "Hârn",
+            "repository": "hl-harn",
             "kind": "module",
             "systems": [
                 "hm3",
                 "sohl"
             ],
-            "publishes": "homepage",
-            "dependents": []
-        },
-        {
-            "id": "harnadventures",
-            "prefix": "/harnadventures/",
-            "title": "Hârn Adventures",
-            "repository": "harn-adventures",
-            "kind": "module",
-            "systems": [
-                "hm3"
-            ],
-            "publishes": "homepage",
+            "publishes": "content",
             "dependents": []
         }
     ]

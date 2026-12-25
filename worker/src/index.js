@@ -14,6 +14,11 @@
  * never edited for it. That is the point: each repository
  * stays publishable on its own, and none is required for another to deploy.
  *
+ * **Retired prefixes are the one list.** A package merged into another stops
+ * deploying, but links to its old prefix remain. `MOVED_PACKAGES` maps each
+ * retired prefix to the package that replaced it, and the handler redirects
+ * there before routing. A live package is never on that list.
+ *
  * **Every request to the hostname reaches this script** — the Worker route is a
  * wildcard, because narrow per-package routes would be a list of packages in
  * `wrangler.toml`. What keeps a broken route off the rest of the site is the
@@ -34,9 +39,11 @@
  */
 
 import {
+    MOVED_STATUS,
     SITE_HOSTING_ORIGIN,
     canonicalHeaders,
     isOriginFailure,
+    movedLocation,
     routeFor,
     upstreamURL,
 } from "./router.js";
@@ -99,6 +106,11 @@ export default {
      */
     async fetch(request) {
         try {
+            // A retired package prefix answers with a redirect to the package
+            // that now publishes its material, so old links keep working.
+            const moved = movedLocation(request.url);
+            if (moved) return Response.redirect(moved, MOVED_STATUS);
+
             const route = routeFor(new URL(request.url).pathname);
 
             // No route: this site publishes the path itself, and its own

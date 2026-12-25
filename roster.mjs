@@ -28,20 +28,18 @@
  *
  * ## The trap this file exists to keep out of everything else
  *
- * **A package's address is its `contentPackage`, not its repository name.** Four
- * of the six differ, so deriving a prefix from the repository would be wrong
- * more often than right:
+ * **A package's address is its `contentPackage`, not its repository name.**
+ * Every package's address differs from its repository name, so deriving a
+ * prefix from the repository would always be wrong. The two modules show it:
  *
- * | address          | repository                       |
- * | ---------------- | -------------------------------- |
- * | `thalorna`       | `sohl-thalorna`                  |
- * | `kethira`        | `sohl-kethira-basic`             |
- * | `harnensemble`   | `harn-ensemble`                  |
- * | `harnadventures` | `harn-adventures`                |
+ * | address    | repository      |
+ * | ---------- | --------------- |
+ * | `thalorna` | `sohl-thalorna` |
+ * | `harn`     | `hl-harn`       |
  *
  * Both are recorded on every entry, and the test pins the divergences, so a
  * later tidy-up that "corrects" one to the other fails rather than silently
- * unpublishing four packages.
+ * unpublishing a package.
  *
  * ## Why `systems` is authored here rather than read from a manifest
  *
@@ -49,8 +47,7 @@
  * system it does not name, so `relationships.systems` in a package's manifest is
  * a **restriction, not a declaration** (HeroicLands/package-build#48). A module
  * that ships for two systems, or for none in particular, therefore declares
- * nothing on purpose — `harn-ensemble` and `harn-adventures` are exactly that
- * case, and package-build#43 already made `stats.systemId` optional for them.
+ * nothing on purpose — `hl-harn` is exactly that case.
  * The packages whose homepages most need a "works with" link are the ones the
  * manifest cannot answer for, so waiting on a `_stats` redesign would block the
  * link on the wrong dependency. It is authored, and it is authored here.
@@ -146,42 +143,16 @@ export const PACKAGES = [
         nav: "top",
     },
     {
-        id: "kethira",
-        title: "HârnMaster Kethira Basic",
-        repository: "sohl-kethira-basic",
-        kind: "module",
-        systems: ["sohl"],
-        publishes: "homepage",
-        nav: "modules",
-    },
-    {
         // Two systems, and the reason `systems` is authored rather than read:
         // its manifest names neither, because naming them would hide the module
         // from every other system. Its pack list is what says so — `actors-hm3`
         // and `actors-sohl`, one Actor pack per system.
-        id: "harnensemble",
-        title: "Ensemble of Hârn NPCs",
-        repository: "harn-ensemble",
+        id: "harn",
+        title: "Hârn",
+        repository: "hl-harn",
         kind: "module",
         systems: ["hm3", "sohl"],
-        publishes: "homepage",
-        nav: "modules",
-    },
-    {
-        // Scoped by the maintainer: HM3.
-        // Its own configuration is less decisive and deliberately so — it ships
-        // one Adventure pack declaring no system, and its homepage says the
-        // documents "carry no system data, so they import into a world running
-        // any game system", while the configuration's comment names "the two
-        // systems it targets", hm3 and sohl. That is an editorial call about
-        // which homepages should list it, not a fact a manifest can settle, so
-        // it is written here where it can be changed in one edit.
-        id: "harnadventures",
-        title: "Hârn Adventures",
-        repository: "harn-adventures",
-        kind: "module",
-        systems: ["hm3"],
-        publishes: "homepage",
+        publishes: "content",
         nav: "modules",
     },
 ];

@@ -4,12 +4,15 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 import handler from "../src/index.js";
 import {
+    MOVED_PACKAGES,
+    MOVED_STATUS,
     ORIGIN_FAILURE_STATUSES,
     PACKAGE_ORIGIN_SUFFIX,
     SITE_HOSTING_ORIGIN,
     SITE_SEGMENTS,
     canonicalHeaders,
     isOriginFailure,
+    movedLocation,
     originFor,
     packageFor,
     rewriteLocation,
@@ -48,7 +51,7 @@ async function withFetch(stub, fn) {
 test("derives a package's origin from its prefix alone", () => {
     // The whole claim of #25: a package appears at /<package>/ with no change
     // to this repository, so none of these names is written down anywhere here.
-    for (const pkg of ["kethira", "hm3", "harnensemble", "harnadventures"]) {
+    for (const pkg of ["harn", "hm3", "sohl", "thalorna"]) {
         const route = routeFor(`/${pkg}/`);
         assert.equal(route.package, pkg, pkg);
         assert.equal(route.prefix, `/${pkg}/`, pkg);
@@ -67,11 +70,11 @@ test("derives into a namespace this organisation owns", () => {
 });
 
 test("routes a package's whole subtree, and its bare prefix", () => {
-    assert.equal(routeFor("/kethira/module/install/").package, "kethira");
+    assert.equal(routeFor("/harn/module/install/").package, "harn");
     // Without the trailing slash the package's own hosting answers, so it can
     // redirect the near-miss rather than this site 404ing it.
-    assert.equal(routeFor("/kethira").package, "kethira");
-    assert.equal(routeFor("/kethira").prefix, "/kethira/");
+    assert.equal(routeFor("/harn").package, "harn");
+    assert.equal(routeFor("/harn").prefix, "/harn/");
 });
 
 test("routes each package to its own repository's project", () => {
@@ -320,7 +323,7 @@ test("this site's own origin is its Pages project, in the package namespace", ()
 test("a thrown error yields this site's response, not a 5xx", async () => {
     // The wildcard route means a fault here is the whole site. There is no
     // narrow route left to contain it, so the catch is what does.
-    const request = new Request("https://www.heroiclands.org/kethira/");
+    const request = new Request("https://www.heroiclands.org/harn/");
     await withFetch(
         async (input) => {
             // The package's origin blows up; this site's answers normally.
@@ -384,10 +387,10 @@ test("this site's own origin failing is passed on, there being nothing behind it
 });
 
 test("a package prefix is proxied to its derived origin", async () => {
-    const request = new Request("https://www.heroiclands.org/kethira/x/");
+    const request = new Request("https://www.heroiclands.org/harn/x/");
     await withFetch(
         async (input) => {
-            assert.equal(input.url, "https://kethira.pkg.heroiclands.org/kethira/x/");
+            assert.equal(input.url, "https://harn.pkg.heroiclands.org/harn/x/");
             return new Response("upstream", {
                 status: 200,
                 headers: { "x-robots-tag": "noindex" },
@@ -442,7 +445,7 @@ test("an origin that resolves with a 530 falls through, not passed on", async ()
     // RESOLVES, with a 530. A stub that rejects — the natural shape, and what
     // every other handler test here does — models a failure the runtime does
     // not produce, which is exactly why the suite passed through the outage.
-    const request = new Request("https://www.heroiclands.org/kethira/");
+    const request = new Request("https://www.heroiclands.org/harn/");
     await withFetch(
         async (input) => {
             if (!toSite(input)) {
@@ -462,7 +465,7 @@ test("falls through for every 52x the edge synthesises too", async () => {
     // 530 is the one that happened; the connection-level failures are the same
     // class of non-answer and must not reach a reader either.
     for (const status of [521, 522, 523, 524, 525, 526]) {
-        const request = new Request("https://www.heroiclands.org/kethira/");
+        const request = new Request("https://www.heroiclands.org/harn/");
         await withFetch(
             async (input) => {
                 if (!toSite(input)) return new Response("", { status });
@@ -480,18 +483,18 @@ test("serves a package's own error response rather than hiding it", async () => 
     // The complement of the fix, and the reason it is a named list and not
     // "any 5xx": a package that answers 503 from its own hosting has answered,
     // and swapping its page for this site's 404 would lose the truth.
-    const request = new Request("https://www.heroiclands.org/kethira/x/");
+    const request = new Request("https://www.heroiclands.org/harn/x/");
     await withFetch(
         async (input) => {
             if (!toSite(input)) {
-                return new Response("kethira is rebuilding", { status: 503 });
+                return new Response("harn is rebuilding", { status: 503 });
             }
             return new Response("origin", { status: 200 });
         },
         async () => {
             const response = await handler.fetch(request);
             assert.equal(response.status, 503);
-            assert.equal(await response.text(), "kethira is rebuilding");
+            assert.equal(await response.text(), "harn is rebuilding");
         },
     );
 });
@@ -502,18 +505,99 @@ test("passes a package's own 404 through, prefix and all", async () => {
     // site when it is not. The router holds no list of packages, so it cannot
     // tell a package whose host is down from a first segment that was never a
     // package, and must not claim to.
-    const request = new Request("https://www.heroiclands.org/kethira/gone/");
+    const request = new Request("https://www.heroiclands.org/harn/gone/");
     await withFetch(
         async (input) => {
             if (!toSite(input)) {
-                return new Response("kethira's 404", { status: 404 });
+                return new Response("harn's 404", { status: 404 });
             }
             return new Response("this site's 404", { status: 404 });
         },
         async () => {
             const response = await handler.fetch(request);
             assert.equal(response.status, 404);
-            assert.equal(await response.text(), "kethira's 404");
+            assert.equal(await response.text(), "harn's 404");
         },
     );
+});
+
+// ---------------------------------------------------------------------------
+// Retired package prefixes redirect to the package that replaced them
+// ---------------------------------------------------------------------------
+
+test("each retired prefix moves to hl-harn's prefix", () => {
+    assert.deepEqual(
+        [...MOVED_PACKAGES],
+        [
+            ["kethira", "harn"],
+            ["harnensemble", "harn"],
+            ["harnadventures", "harn"],
+        ],
+    );
+    assert.equal(MOVED_STATUS, 301);
+});
+
+test("a retired prefix keeps its path suffix and query", () => {
+    for (const old of ["kethira", "harnensemble", "harnadventures"]) {
+        assert.equal(
+            movedLocation(`https://www.heroiclands.org/${old}/`),
+            "https://www.heroiclands.org/harn/",
+            old,
+        );
+        assert.equal(
+            movedLocation(`https://www.heroiclands.org/${old}`),
+            "https://www.heroiclands.org/harn/",
+            old,
+        );
+        assert.equal(
+            movedLocation(`https://www.heroiclands.org/${old}/kb/page/?q=1#x`),
+            "https://www.heroiclands.org/harn/kb/page/?q=1",
+            old,
+        );
+    }
+});
+
+test("a retired prefix redirects on the request's own origin", () => {
+    assert.equal(
+        movedLocation("https://preview.example.dev/kethira/x/"),
+        "https://preview.example.dev/harn/x/",
+    );
+});
+
+test("only a whole retired segment moves", () => {
+    for (const p of [
+        "/harn/",
+        "/sohl/kethira/",
+        "/kethirax/",
+        "/harnensembles/",
+        "/harnadventure/",
+        "/blog/",
+        "/",
+    ]) {
+        assert.equal(movedLocation(`https://www.heroiclands.org${p}`), undefined, p);
+    }
+});
+
+test("the handler answers each retired prefix with a redirect and fetches nothing", async () => {
+    for (const old of ["kethira", "harnensemble", "harnadventures"]) {
+        const tried = [];
+        await withFetch(
+            async (input) => {
+                tried.push(input.url);
+                return new Response("unexpected", { status: 200 });
+            },
+            async () => {
+                const response = await handler.fetch(
+                    new Request(`https://www.heroiclands.org/${old}/a/b/?q=1`),
+                );
+                assert.equal(response.status, 301, old);
+                assert.equal(
+                    response.headers.get("location"),
+                    "https://www.heroiclands.org/harn/a/b/?q=1",
+                    old,
+                );
+            },
+        );
+        assert.deepEqual(tried, [], old);
+    }
 });
