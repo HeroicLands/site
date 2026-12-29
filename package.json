@@ -30,7 +30,7 @@
         "lint:markdown:fix": "package-build markdown --fix"
     },
     "devDependencies": {
-        "@heroiclands/package-build": "^25.13.34"
+        "@heroiclands/package-build": "^25.13.35"
     },
     "overrides": {
         "@heroiclands/package-build": {
